@@ -8,8 +8,6 @@
 
 **हर किलो का हिसाब** — *Every kilo, accounted for.*
 
-[![Tests](https://github.com/jatin0765/TraceCycle-Web/actions/workflows/test.yml/badge.svg)](https://github.com/jatin0765/TraceCycle-Web/actions/workflows/test.yml)
-[![Deploy](https://github.com/jatin0765/TraceCycle-Web/actions/workflows/deploy.yml/badge.svg)](https://github.com/jatin0765/TraceCycle-Web/actions/workflows/deploy.yml)
 ![No build step](https://img.shields.io/badge/build-none%20required-1A3A6B)
 ![PWA](https://img.shields.io/badge/PWA-installable%20%26%20offline-5A0FC8)
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20हिंदी-orange)
@@ -22,7 +20,7 @@
 ---
 
 > [!NOTE]
-> TraceCycle runs on **synthetic demo data** and is a hackathon project. It is **not** an official government website.
+> TraceCycle runs on **synthetic demo data** and is a demo project. It is **not** an official government website.
 
 ## 📑 Table of Contents
 
@@ -478,7 +476,7 @@ TraceCycle-Web/
 - **Hash chain scope** — detects later edits, not a wrong weight typed the first time (two-sided weighing and flags cover that).
 - **Forecast on synthetic data** — Holt's trend smoothing is shown on demo data, not real history.
 - **Maps offline** — without internet (and inside claude.ai), maps show an SVG sketch of the synthetic village instead of live tiles.
-- **Not official** — built for a hackathon; not a government website.
+- **Not official** — a demo project; not a government website.
 
 ---
 
@@ -502,7 +500,6 @@ Possible next steps that address the limitations above:
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) and [jsQR](https://github.com/cozmo/jsQR) for QR generation and scanning
 - [Google Fonts — Noto Sans](https://fonts.google.com/noto) for English and Devanagari typography
 - [Google Gemini](https://ai.google.dev/) for the AI photo check
-- **WhyCode4U Hackathon 2026** organisers
 
 ---
 
