@@ -8,6 +8,7 @@
 
 **हर किलो का हिसाब** — *Every kilo, accounted for.*
 
+[![Live Demo](https://img.shields.io/badge/live%20demo-jatin0765.github.io%2FTraceCycle--Web-2ea043?style=flat&logo=githubpages&logoColor=white)](https://jatin0765.github.io/TraceCycle-Web/)
 ![No build step](https://img.shields.io/badge/build-none%20required-1A3A6B)
 ![PWA](https://img.shields.io/badge/PWA-installable%20%26%20offline-5A0FC8)
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20हिंदी-orange)
@@ -226,7 +227,7 @@ All scripts are plain classic `<script>` tags loaded in order from `index.html` 
 ### Prerequisites
 
 - Any modern browser (Chrome, Edge, Firefox, Safari)
-- *(Optional)* [Node.js 20+](https://nodejs.org/) to run tests
+- *(Optional)* [Node.js 22+](https://nodejs.org/) to run tests
 - *(Optional)* Python 3 to serve locally and regenerate the service worker
 
 ### Run locally
@@ -314,19 +315,24 @@ The suite contains **13 tests** that load the real scripts exactly as a browser 
 | **Access control** | Roles cannot perform each other's actions; households cannot open collector pages |
 | **Rendering** | The app starts without script errors; every page renders for every role in both English and Hindi |
 
-GitHub Actions runs the suite on every push and pull request ([`.github/workflows/test.yml`](.github/workflows/test.yml)), and every deploy (GitHub Pages, Netlify, Vercel, Render) runs it again before publishing.
+GitHub Actions runs the suite on Node 22 on every push and pull request ([`.github/workflows/test.yml`](.github/workflows/test.yml)).
+
+> [!NOTE]
+> The harness relies on the global `navigator` object, which Node.js provides from version 21 onward, so the tests need **Node 22+**.
 
 ---
 
 ## 🌐 Deployment
 
-TraceCycle is a static site, and the repository is **already configured** for four hosts. Pick one. On every host the **tests run first**, and a failing test stops the deploy.
+TraceCycle is a static site, and the repository is **already configured** for four hosts. Pick one.
+
+🟢 **Live now on GitHub Pages:** **[jatin0765.github.io/TraceCycle-Web](https://jatin0765.github.io/TraceCycle-Web/)**
 
 HTTPS is required for the phone camera, microphone, location and app install. All four hosts give HTTPS for free.
 
 | Host | Config file | Best for |
 |---|---|---|
-| **GitHub Pages** | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) | Simplest: live on every push |
+| **GitHub Pages** *(live)* | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) | Simplest: live on every push |
 | **Netlify** *(recommended for Play Store)* | [`netlify.toml`](netlify.toml) | Own root domain, custom headers, Android app link |
 | **Vercel** | [`vercel.json`](vercel.json) | Fast global CDN |
 | **Render** | [`render.yaml`](render.yaml) | Blueprint-based setup |
@@ -335,7 +341,7 @@ HTTPS is required for the phone camera, microphone, location and app install. Al
 
 1. Push this repository to GitHub (branch `main`).
 2. Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-3. Open the **Actions** tab. The `deploy` workflow runs the tests and publishes the site.
+3. Open the **Actions** tab. The `deploy` workflow publishes the site (the separate `tests` workflow checks every push).
 4. Your site will be live at `https://jatin0765.github.io/TraceCycle-Web/`.
 
 After this, **every push to `main` redeploys automatically**. You can also run it manually from *Actions → deploy → Run workflow*.
@@ -343,7 +349,7 @@ After this, **every push to `main` redeploys automatically**. You can also run i
 ### Option 2 · Netlify
 
 1. Log in to [Netlify](https://app.netlify.com/) → **Add new site → Import an existing project** → choose this GitHub repo.
-2. Leave the settings as they are; `netlify.toml` already sets the publish folder, the test command, Node 20 and the headers.
+2. Leave the settings as they are; `netlify.toml` already sets the publish folder, the test command and the headers. Set its Node version to **22** so the tests pass.
 3. Click **Deploy**. Optionally rename the site under *Site configuration → Change site name* (e.g. `tracecycle-jatin.netlify.app`).
 
 ### Option 3 · Vercel
@@ -376,7 +382,6 @@ Open these on your live URL and make sure each one loads:
 - [ ] `/privacy.html` — privacy policy with your contact email
 - [ ] `/.well-known/assetlinks.json` — needed only for the Play Store
 - [ ] On a phone: the camera opens on *Book pickup*, and the browser offers **Install app / Add to Home screen**
-- [x] Update the **Live Demo** link at the top of this README
 
 ### After changing any file
 
@@ -447,7 +452,7 @@ TraceCycle-Web/
 │
 └── .github/workflows/
     ├── test.yml               # CI: runs npm test on every push / PR
-    └── deploy.yml             # Tests, then deploys to GitHub Pages on push to main
+    └── deploy.yml             # Deploys to GitHub Pages on every push to main
 ```
 
 ---
@@ -456,7 +461,7 @@ TraceCycle-Web/
 
 | Decision | Reason |
 |---|---|
-| **No build step** | Runs from a double-click, Live Server or any static host. Easy for judges, panchayat staff and new contributors to run. |
+| **No build step** | Runs from a double-click, Live Server or any static host. Easy for reviewers, panchayat staff and new contributors to run. |
 | **Hash chain instead of a blockchain** | Gives tamper evidence for each bag's history without the cost and complexity of a distributed ledger. |
 | **Two-sided weighing** | The hash chain only detects *later* edits; weighing by both sender and receiver catches a wrong weight entered the first time. |
 | **Pickup handshake code** | Prevents collectors from recording pickups that never happened. |
