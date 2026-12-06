@@ -8,16 +8,14 @@
 
 **हर किलो का हिसाब** — *Every kilo, accounted for.*
 
-[![Tests](https://github.com/<your-username>/<your-repo>/actions/workflows/test.yml/badge.svg)](https://github.com/<your-username>/<your-repo>/actions/workflows/test.yml)
-[![Deploy](https://github.com/<your-username>/<your-repo>/actions/workflows/deploy.yml/badge.svg)](https://github.com/<your-username>/<your-repo>/actions/workflows/deploy.yml)
+[![Tests](https://github.com/jatin0765/TraceCycle-Web/actions/workflows/test.yml/badge.svg)](https://github.com/jatin0765/TraceCycle-Web/actions/workflows/test.yml)
+[![Deploy](https://github.com/jatin0765/TraceCycle-Web/actions/workflows/deploy.yml/badge.svg)](https://github.com/jatin0765/TraceCycle-Web/actions/workflows/deploy.yml)
 ![No build step](https://img.shields.io/badge/build-none%20required-1A3A6B)
 ![PWA](https://img.shields.io/badge/PWA-installable%20%26%20offline-5A0FC8)
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20हिंदी-orange)
 ![Vanilla JS](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20vanilla%20JS-F7DF1E)
 
-**[Live Demo](#)** · **[Features](#-features)** · **[Quick Start](#-quick-start)** · **[Demo Accounts](#-demo-accounts)** · **[Architecture](#-architecture)**
-
-<sub>Built for <b>WhyCode4U Hackathon 2026</b> · Track 2, Problem 2: <i>Waste to Worth</i></sub>
+**[Live Demo](https://jatin0765.github.io/TraceCycle-Web/)** · **[Features](#-features)** · **[Quick Start](#-quick-start)** · **[Demo Accounts](#-demo-accounts)** · **[Architecture](#-architecture)**
 
 </div>
 
@@ -239,8 +237,8 @@ No installation and no build — pick any one option:
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/jatin0765/TraceCycle-Web.git
+cd TraceCycle-Web
 
 # 2. Start a local server
 npm start            # same as: python3 -m http.server 8080
@@ -340,7 +338,7 @@ HTTPS is required for the phone camera, microphone, location and app install. Al
 1. Push this repository to GitHub (branch `main`).
 2. Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 3. Open the **Actions** tab. The `deploy` workflow runs the tests and publishes the site.
-4. Your site will be live at `https://<your-username>.github.io/<your-repo>/`.
+4. Your site will be live at `https://jatin0765.github.io/TraceCycle-Web/`.
 
 After this, **every push to `main` redeploys automatically**. You can also run it manually from *Actions → deploy → Run workflow*.
 
@@ -380,7 +378,7 @@ Open these on your live URL and make sure each one loads:
 - [ ] `/privacy.html` — privacy policy with your contact email
 - [ ] `/.well-known/assetlinks.json` — needed only for the Play Store
 - [ ] On a phone: the camera opens on *Book pickup*, and the browser offers **Install app / Add to Home screen**
-- [ ] Update the **Live Demo** link at the top of this README
+- [x] Update the **Live Demo** link at the top of this README
 
 ### After changing any file
 
