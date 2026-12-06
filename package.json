@@ -1,0 +1,13 @@
+{
+  "name": "tracecycle-web",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Jatin Prakash <jatinprakash814@gmail.com>",
+  "description": "TraceCycle: traceable waste collection and verified recycling (no-build web version).",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "sw": "python3 tools/make-sw.py",
+    "start": "python3 -m http.server 8080"
+  },
+  "engines": { "node": ">=20" }
+}

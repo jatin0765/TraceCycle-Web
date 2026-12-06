@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Local secrets (the Gemini key lives only in the browser; never commit keys)
+.env
+.env.*
+
+# Hosting CLIs
+.netlify/
+.vercel/
+
+# Android packaging output from PWABuilder (keep the signing key private!)
+*.aab
+*.apk
+*.keystore
+*.jks
+signing-key-info.txt
